@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="nb">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Innspill · Senter for populasjonshelse</title>
+  <link href="/panel.css" rel="stylesheet">
+  <script src="/panel.js" defer></script>
+</head>
+<body>
+<header>
+  <div class="wrap brand">
+    <svg aria-hidden="true" width="36" height="34" viewBox="0 0 36 34" fill="none">
+      <circle cx="4" cy="6" r="3" fill="#95d7d2"/><circle cx="4" cy="17" r="3" fill="#95d7d2"/>
+      <circle cx="4" cy="28" r="3" fill="#95d7d2"/>
+      <path d="M14 6H33 M14 17H27 M14 28H32" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>
+    </svg>
+    <strong>Senter for populasjonshelse</strong>
+  </div>
+</header>
+<main class="wrap">
+  <div class="overline">MØTELEDER <span id="meeting"></span></div>
+  <h1>Innspill til programmet</h1>
+  <p class="lead">Her kan du teste kodene og administrere innspill. Deltakerne skriver direkte i møteprogrammet.</p>
+  <section aria-labelledby="status" class="connection">
+    <h2 role="status" id="status">Sjekker tilkoblingen …</h2>
+    <p id="hint">Venter på svar fra databasen.</p>
+    <div class="address"><span id="address"></span><button type="button" id="copy">Kopier adresse</button></div>
+    <span id="copied" class="msg" role="status"></span>
+  </section>
+  <section class="row">
+    <div><h2>Test møtekoden</h2><p>Del denne koden med deltakerne. Testen publiserer ingenting.</p></div>
+    <form id="check" autocomplete="off">
+      <label for="key">Møtekode</label>
+      <div class="line"><input required disabled type="password" id="key" maxlength="256" autocomplete="off" spellcheck="false"><button disabled>Test kode</button></div>
+      <p id="checked" role="status" class="msg"></p>
+    </form>
+  </section>
+  <section class="row">
+    <div><h2>Administrer innspill</h2><p>Bruk din private kode for å skjule eller vise innspill. Bare møteleder skal ha denne koden.</p></div>
+    <form id="login" autocomplete="off">
+      <label for="admin">Administratorkode</label>
+      <div class="line"><input required disabled type="password" maxlength="256" id="admin" autocomplete="off" spellcheck="false"><button disabled>Åpne</button></div>
+      <p id="logged" role="status" class="msg"></p>
+    </form>
+    <div id="controls" hidden>
+      <button type="button" id="refresh">Oppdater</button>
+      <button type="button" id="logout" class="outline">Logg ut</button>
+    </div>
+  </section>
+  <section id="moderation" hidden>
+    <h2 id="total">Innspill</h2>
+    <p id="alert" role="status" class="msg"></p>
+    <div id="entries"></div>
+  </section>
+  <footer>Innspill publiseres åpent på nettet. Unngå pasientopplysninger, interne vurderinger og annet som ikke bør deles offentlig.</footer>
+  <noscript>Slå på JavaScript for å bruke denne siden.</noscript>
+</main>
+</body>
+</html>

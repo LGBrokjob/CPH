@@ -1,0 +1,25 @@
+{
+  "name": "cph-innspill",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Offentlige innspill til møtesaker, med møtekode og moderering.",
+  "scripts": {
+    "deploy": "wrangler d1 migrations apply DB --remote && wrangler deploy",
+    "dev": "wrangler d1 migrations apply DB --local && wrangler dev --local",
+    "test": "node --test test/*.test.mjs"
+  },
+  "devDependencies": {
+    "wrangler": "4.136.1"
+  },
+  "cloudflare": {
+    "bindings": {
+      "MEETING_CODE": {
+        "description": "Choose a new random posting passphrase of 12 or more characters. Share only with the participants. Never use your account password."
+      },
+      "ADMIN_CODE": {
+        "description": "Choose a different private moderation key of 20 or more characters. Save it in your password manager. Do not share this key."
+      }
+    }
+  }
+}

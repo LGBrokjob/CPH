@@ -1,0 +1,25 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "cph-innspill",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-08-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": { "directory": "./public" },
+  "observability": { "enabled": false },
+  "vars": {
+    "AGENDA_ORIGIN": "https://lgbrokjob.github.io",
+    "MEETING_ID": "2026-12"
+  },
+  "secrets": { "required": ["MEETING_CODE", "ADMIN_CODE"] },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "cph-innspill-db",
+      "database_id": "00000000-0000-4000-8000-000000000000"
+    }
+  ],
+  "ratelimits": [
+    { "name": "GUARD", "namespace_id": "416209", "simple": { "limit": 45, "period": 60 } }
+  ]
+}
